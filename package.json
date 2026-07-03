@@ -1,0 +1,38 @@
+{
+  "name": "shot-recorder",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently \"vite --port 5175 --strictPort\" \"wait-on http://localhost:5175 && cross-env NODE_ENV=development electron .\"",
+    "build": "vite build",
+    "electron": "electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.109.0",
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "obs-websocket-js": "^5.0.8",
+    "lucide-react": "^1.22.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^4.3.1",
+    "@tailwindcss/vite": "^4.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^10.0.3",
+    "cross-env": "^7.0.3",
+    "electron": "^42.5.1",
+    "electron-builder": "^26.15.3",
+    "vite": "^8.1.0",
+    "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "com.shot-recorder",
+    "productName": "Shot Recorder",
+    "directories": { "output": "dist-electron" },
+    "files": ["dist/**/*", "electron/**/*"],
+    "win": { "target": "nsis" }
+  }
+}
